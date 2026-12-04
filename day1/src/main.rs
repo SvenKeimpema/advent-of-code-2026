@@ -30,10 +30,9 @@ fn main() -> Result<(), Error> {
 
     println!("part1 = {final_value_part_1}");
 
-    freq.sort_by(|&(_, v_a), &(_, v_b)| v_b.cmp(&v_a).reverse());
-
     let final_value_part_2 = freq
         .into_iter()
+        .rev()
         .take(3)
         .map(|(k, _)| k)
         .reduce(|acc, x| acc * x)
